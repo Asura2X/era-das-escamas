@@ -1,12 +1,12 @@
 :root { --fundo: #0c0c0c; --painel: #151515; --borda: #2a2a2a; --texto: #e7e3df; --fraco: #9b9590; --rosa: #d4919f; --rosa-forte: #e2a9b5; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.65 Georgia, "Times New Roman", serif; background: var(--fundo); color: var(--texto); }
+body { margin: 0; font: 16px/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif; background: var(--fundo); color: var(--texto); }
 a { color: var(--rosa); text-underline-offset: 3px; }
 a:hover { color: var(--rosa-forte); }
 a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
 .barra { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between;
   max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem; border-bottom: 1px solid var(--borda); }
-.marca { font-size: 1.2rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--texto); }
+.marca { font-size: 1.1rem; font-weight: 600; text-decoration: none; color: var(--texto); }
 nav { display: flex; gap: 1.5rem; font: 15px system-ui, "Segoe UI", sans-serif; }
 nav a { text-decoration: none; color: var(--fraco); }
 nav a:hover, nav a[aria-current] { color: var(--texto); }
@@ -15,14 +15,14 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 main.estreito { max-width: 720px; }
 section { padding: 3rem 0 1rem; border-bottom: 1px solid var(--borda); }
 section:last-child { border-bottom: 0; }
-h1, h2, h3 { font-weight: normal; line-height: 1.2; }
+h1, h2, h3 { font-weight: 600; line-height: 1.2; }
 h2 { font-size: 1.9rem; margin: 0 0 1rem; }
 h3 { font-size: 1.15rem; }
 p, li { max-width: 68ch; }
 .heroi { padding: 5rem 0 3.5rem; }
 .heroi h1 { font-size: clamp(2.8rem, 8vw, 5rem); margin: 0 0 1.25rem; letter-spacing: -.01em; }
 .heroi.fim { padding: 3.5rem 0; }
-.lema { margin: 0 0 2.25rem; color: var(--fraco); font-size: 1.15rem; font-style: italic; }
+.lema { margin: 0 0 2.25rem; color: var(--fraco); font-size: 1.15rem; }
 .baixar { display: flex; flex-wrap: wrap; gap: .75rem; }
 .baixar .nota { flex-basis: 100%; }
 .btn { display: inline-block; padding: .75rem 1.3rem; border: 1px solid var(--rosa); background: var(--rosa); color: #0c0c0c;
@@ -42,7 +42,7 @@ summary { cursor: pointer; color: var(--rosa); }
 .versao h3 { margin: 0; font-size: 1.45rem; }
 .data { color: var(--fraco); margin: .2rem 0 .8rem; font: 14px system-ui, "Segoe UI", sans-serif; }
 .links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
-.selo { color: var(--rosa); font-size: .9rem; font-style: italic; }
+.selo { color: var(--rosa); font-size: .9rem; font-weight: normal; }
 .aviso { border-left: 2px solid var(--rosa); padding: .2rem 0 .2rem 1rem; }
 table { width: 100%; border-collapse: collapse; font: 15px system-ui, "Segoe UI", sans-serif; }
 th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--borda); }
