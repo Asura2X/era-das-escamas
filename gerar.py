@@ -1,0 +1,208 @@
+"""Gera o site do Era das Escamas (GitHub Pages) a partir do pack.json.
+Uso: python gerar.py   (grava index.html e como-instalar.html nesta pasta)
+Nova versão: acrescente no topo de VERSOES e suba o .mrpack numa release 'v<versão>' no GitHub."""
+import html, json, os
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PACK = json.load(open(os.path.join(AQUI, "..", "packs", "era-das-escamas", "pack.json"), encoding="utf-8"))
+REPO = "https://github.com/Asura2X/era-das-escamas"
+def baixar(v): return f"{REPO}/releases/download/v{v}/era-das-escamas-{v}.mrpack"
+def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Escamas.bat"   # nome sem espaços: o GitHub troca espaço por ponto
+
+# versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
+VERSOES = [
+ ("1.0.5", "05/12/2026", 169, True, True, "Tinkers de volta, recompensas novas e teleporte pelo mapa.", [
+   "Tinkers' Construct (port) no lugar do Silent Gear, sem limite de melhorias; o capítulo A Forja foi refeito.",
+   "Recompensas das missões refeitas: prêmio ligado ao tema de cada missão e sacolas que melhoram com a fase do jogo (Sacola, Bolsa, Baú, Arca e Relicário); chefes e marcos dão relíquias e tesouros lendários.",
+   "Teleporte pelo JourneyMap para os waypoints, sem comandos (menos para os pontos de morte).",
+   "Mapa compartilhado (JourneyMap Shared Maps): todos veem por onde os outros já passaram.",
+   "18 habilidades novas e níveis até o 100 (1400 pontos no total).",
+   "Easy Mob Farm (farm de mobs; chefes e dragões não podem ser capturados) e Ore Renewal (minérios novos em áreas já exploradas).",
+   "Rechiseled no lugar do Chipped e Sophisticated Inventory Interactions no lugar do Inventory Profiles Next; saíram Building Wands e JER.",
+   "Relics 0.12 e Reliquified Artifacts 1.0 (o nível das relíquias antigas pode voltar a zero).",
+   "22 mods atualizados (JEI, Waystones, Curios, ModernFix, Sophisticated, EMF/ETF e outros) e lista de teclas completa.",
+   "Atualizador mantém ligados o resource pack e o shader quando o arquivo deles muda de nome."]),
+ ("1.0.4", "04/12/2026", 165, True, False, "Habilidades do Tyz's Skills e o primeiro atualizador.", [
+   "Tyz's Skills no lugar do Project MMO: minerar, lutar, comer, explorar e criar animais dão XP; cada nível dá pontos de habilidade (tecla K).",
+   "Missões reorganizadas: a primeira no centro e as outras em volta, uma linha por missão; recompensas em sacolas aleatórias.",
+   "Saiu o Better Combat (as animações de ataque travavam o combate).",
+   "Teclas do Cataclysm mudadas (M e Alt+1/2/3) para não brigar com zoom, magia e varinha.",
+   "Visual Workbench e 3D Skin Layers.",
+   "Primeira versão pelo Modrinth App, com o atualizador que mantém mundos e gráficos."]),
+ ("1.0.3", "04/12/2026", 168, True, False, "Fósseis de volta e missões no FTB Quests.", [
+   "Fossils & Archeology de volta (port para 1.21.1), com capítulo próprio de missões: escavação, DNA, ovos e a tumba de Anu.",
+   "Missões trocadas para o FTB Quests (10 capítulos, mais de 200 missões).",
+   "Alex's Mobs Continued; saíram Spawn e Aquaculture (animais repetidos).",
+   "Toni's Immersive Lanterns, Controlling, Sit e Default Options.",
+   "Correções de travamento ao entrar no mundo."]),
+ ("1.0.2", "03/12/2026", 156, True, False, "Versão estável sem os fósseis.", [
+   "Fossils & Archeology tirado por enquanto (ainda travava), junto com TerraBlender e More Hitboxes.",
+   "Shaders mais leves (7 no total)."]),
+ ("1.0.1", "03/12/2026", 159, False, False, "Fósseis e novos animais (só pelo CurseForge).", [
+   "Primeira tentativa do Fossils & Archeology.",
+   "Saiu o Jurassic Reborn.",
+   "Entraram Environmental, Critters and Companions, Ecologics e WATUT.",
+   "Radmin VPN no lugar do World Host para jogar junto.",
+   "Esta versão só saiu como arquivo do CurseForge e não fica disponível aqui."]),
+ ("1.0.0", "03/12/2026", 149, True, False, "O primeiro instalador.", [
+   "A primeira versão do Era das Escamas passada para os amigos: dragões, dinossauros, magia, chefes e missões."]),
+]
+
+# destaques da página inicial: categoria -> [(slug, nome mostrado, o que faz)]
+DESTAQUES = [
+ ("Dragões e criaturas", [("book-of-dragons", "Book of Dragons", "dragões para achar, domar, montar e voar"),
+   ("alexs-mobs-continued", "Alex's Mobs", "dezenas de animais novos"), ("critters-and-companions", "Critters and Companions", "bichinhos e companheiros"),
+   ("easy-mob-farm", "Easy Mob Farm", "capture mobs e monte farms")]),
+ ("Fósseis e arqueologia", [(None, "Fossils & Archeology", "DNA, ovos e dinossauros de volta à vida"),
+   ("just-enough-archaeology", "Just Enough Archaeology", "o que cada escavação pode dar")]),
+ ("Magia", [("irons-spells-n-spellbooks", "Iron's Spells 'n Spellbooks", "grimórios, pergaminhos e centenas de feitiços"),
+   ("cataclysm-spellbooks", "Cataclysm: Spellbooks", "magias dos chefes do Cataclysm")]),
+ ("Chefes e combate", [("l_enders-cataclysm", "L_Ender's Cataclysm", "chefes enormes e armaduras lendárias"),
+   ("mowzies-mobs", "Mowzie's Mobs", "Frostmaw, Umvuthi e outros guardiões"), ("relics-mod", "Relics", "relíquias que sobem de nível"),
+   ("artifacts", "Artifacts", "acessórios achados nas ruínas"), ("combat-roll", "Combat Roll", "esquiva com rolamento")]),
+ ("Ferramentas e forja", [("hexa-tinkers-construct-unofficial-port", "Tinkers' Construct", "ferramentas montadas peça por peça, com fundição"),
+   ("iron-furnaces", "Iron Furnaces", "fornalhas mais rápidas"), ("veinminer", "VeinMiner", "minere o veio inteiro de uma vez")]),
+ ("Mundo e exploração", [("terralith", "Terralith", "biomas novos"), ("tectonic", "Tectonic", "montanhas e vales de verdade"),
+   ("when-dungeons-arise", "When Dungeons Arise", "masmorras gigantes"), ("yungs-better-dungeons", "YUNG's Better", "estruturas vanilla refeitas"),
+   ("waystones", "Waystones", "pedras de teletransporte"), ("journeymap", "JourneyMap", "mapa compartilhado com teleporte")]),
+ ("Fazenda e cozinha", [("mystical-agriculture", "Mystical Agriculture", "plante minérios e essências"),
+   ("farmers-delight", "Farmer's Delight", "pratos e cozinha completa"), ("serene-seasons", "Serene Seasons", "estações do ano")]),
+ ("Construção e casa", [("rechiseled", "Rechiseled", "um cinzel com centenas de blocos"), ("macaws-furniture", "Macaw's", "telhados, janelas, portas e móveis"),
+   ("handcrafted", "Handcrafted", "móveis aconchegantes"), ("effortless-building", "Effortless Building", "construa em linhas e paredes")]),
+ ("Progressão", [(None, "FTB Quests", "mais de 200 missões em 10 capítulos"), ("tyzs-skills", "Tyz's Skills", "níveis e habilidades até o 100")]),
+]
+
+E = html.escape
+url = {e["slug"]: e["url"] for e in PACK["entries"]}
+mods = sorted(((e["name"], e["url"]) for e in PACK["entries"] if e["kind"] == "mod" and e.get("addedAs") != "dependency"),
+              key=lambda m: m[0].lower())
+mods += [("FTB Quests", "https://www.feed-the-beast.com/mods"), ("FTB Teams", "https://www.feed-the-beast.com/mods"),
+         ("Fossils & Archeology (port 1.21.1)", None)]
+mods.sort(key=lambda m: m[0].lower())
+n_mods = sum(1 for e in PACK["entries"] if e["kind"] == "mod") + 6   # + os jars que vão dentro do pack (FTB x4, F&A, habilidades)
+ATUAL = VERSOES[0]
+assert ATUAL[0] == PACK["version"], f"pack.json está na {PACK['version']}, o site na {ATUAL[0]}"
+
+def topo(titulo, ativo):
+    links = [("index.html", "Início"), ("index.html#versoes", "Versões"), ("como-instalar.html", "Como instalar")]
+    nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if t == ativo else ""}>{t}</a>' for h, t in links)
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(titulo)}</title><meta name="description" content="Era das Escamas: modpack de Minecraft 1.21.1 com dragões, dinossauros, magia e missões.">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header class="barra"><a class="marca" href="index.html">🐉 Era das Escamas</a><nav>{nav}</nav></header>
+"""
+
+FIM = '<footer><p>Era das Escamas · modpack de Minecraft 1.21.1 · NeoForge · feito para jogar com os amigos.</p><p>Os mods pertencem aos seus autores; os links levam às páginas oficiais.</p></footer></body></html>\n'
+
+def botao_download(extra=""):
+    v = ATUAL[0]
+    return f"""<div class="baixar{extra}">
+  <a class="btn" href="{baixar(v)}">⬇ Baixar a versão {v} (.mrpack)</a>
+  <a class="btn sec" href="{atualizador(v)}">⬇ Atualizador (para quem já tem)</a>
+  <p class="nota">Minecraft 1.21.1 · NeoForge · {n_mods} mods · instale pelo Modrinth App. <a href="como-instalar.html">Como instalar</a></p>
+</div>"""
+
+cards = ""
+for cat, itens in DESTAQUES:
+    li = "".join(f'<li><a href="{url[s]}">{E(n)}</a> — {E(d)}</li>' if s else f"<li><strong>{E(n)}</strong> — {E(d)}</li>" for s, n, d in itens)
+    cards += f'<article class="card"><h3>{E(cat)}</h3><ul>{li}</ul></article>'
+lista = "".join(f'<li><a href="{u}">{E(n)}</a></li>' if u else f"<li>{E(n)}</li>" for n, u in mods)
+
+versoes = ""
+for i, (v, data, n, mr, atu, resumo, mud) in enumerate(VERSOES):
+    links = []
+    if mr: links.append(f'<a class="btn{"" if i == 0 else " sec"}" href="{baixar(v)}">⬇ .mrpack {v}</a>')
+    if atu: links.append(f'<a class="btn sec" href="{atualizador(v)}">⬇ Atualizador</a>')
+    if not links: links.append('<span class="nota">Sem download (só saiu pelo CurseForge).</span>')
+    selo = ' <span class="selo">atual</span>' if i == 0 else ""
+    versoes += f"""<article class="versao" id="v{v}"><h3>Versão {v}{selo}</h3><p class="data">{data} · {n} mods</p>
+<p><strong>{E(resumo)}</strong></p><ul>{''.join(f'<li>{E(m)}</li>' for m in mud)}</ul><div class="links">{''.join(links)}</div></article>"""
+
+index = topo("Era das Escamas — modpack de Minecraft", "Início") + f"""<main>
+<section class="heroi">
+  <h1>Era das Escamas</h1>
+  <p class="lema">Você acorda numa praia, ao lado dos restos de um navio. Dragões voltaram aos penhascos, dinossauros esperam no âmbar e guardiões antigos acordaram sob a terra.</p>
+  {botao_download()}
+</section>
+
+<section id="sobre"><h2>O modpack</h2>
+<p>O Era das Escamas é um modpack de aventura para jogar com os amigos no Minecraft 1.21.1. A história segue o diário de um náufrago, o Cronista: cada capítulo das missões é uma parte do diário, do primeiro abrigo até a última página, quando todos os guardiões caem.</p>
+<p>Você forja ferramentas peça por peça, planta minérios, encontra ninhos e doma o seu dragão, traz dinossauros de volta pelo DNA, aprende magia com grimórios e enfrenta chefes enormes. Cada nível dá pontos de habilidade, e não dá para ter tudo: escolha o seu caminho.</p>
+</section>
+
+<section id="tematica"><h2>A temática</h2>
+<div class="grade tres">
+  <article class="card"><h3>🐉 Escamas</h3><p>Dragões para domar e montar, dinossauros revividos e criaturas novas em todos os biomas.</p></article>
+  <article class="card"><h3>🗺️ Exploração</h3><p>Biomas novos, masmorras gigantes, cidades antigas e um mapa que todos compartilham.</p></article>
+  <article class="card"><h3>⚔️ Lendas</h3><p>Chefes, relíquias e magia: cada guardião derrotado é uma página a mais no diário.</p></article>
+</div></section>
+
+<section id="mods"><h2>Os mods</h2>
+<p>São {n_mods} mods. Os principais:</p>
+<div class="grade">{cards}</div>
+<details><summary>Ver a lista completa ({len(mods)} mods principais, fora as bibliotecas)</summary><ul class="lista">{lista}</ul></details>
+</section>
+
+<section class="heroi fim"><h2>Pronto para a aventura?</h2>
+  {botao_download()}
+  <p><a class="seta" href="#versoes">Ver todas as versões e o que mudou em cada uma ↓</a></p>
+</section>
+
+<section id="versoes"><h2>Versões</h2>
+<p>Da mais nova para a primeira. Para atualizar sem perder os mundos, use o <a href="como-instalar.html#atualizar">atualizador</a>: não importe o .mrpack de novo.</p>
+{versoes}
+</section>
+</main>""" + FIM
+
+guia = topo("Como instalar — Era das Escamas", "Como instalar") + f"""<main class="estreito">
+<h1>Como instalar</h1>
+<section><h2>O que você precisa</h2><ul>
+<li>Windows com pelo menos 16 GB de RAM (o ideal são 32 GB).</li>
+<li>Uma placa de vídeo razoável (para os shaders) e uns 3 GB livres no disco.</li>
+<li>O <a href="https://modrinth.com/app">Modrinth App</a> (grátis) e uma conta do Minecraft.</li></ul>
+{botao_download()}</section>
+
+<section><h2>Primeira vez</h2><ol>
+<li>Instale e abra o Modrinth App. Entre com a sua conta da Microsoft (botão de conta, no canto de baixo).</li>
+<li>Clique no <strong>+</strong> (Criar instância), na barra da esquerda, escolha <strong>Importar de arquivo</strong> e selecione o <code>era-das-escamas-{ATUAL[0]}.mrpack</code>. Ou dê dois cliques no .mrpack.</li>
+<li>Espere instalar: ele baixa o Minecraft, o NeoForge e os mods sozinho.</li>
+<li><strong>Ajuste a memória</strong> (senão o jogo trava): instância → engrenagem → <em>Java e memória</em> → memória personalizada:
+  <ul><li>PC com 16 GB de RAM → 8192 MB</li><li>PC com 32 GB ou mais → 12288 MB</li></ul></li>
+<li>Clique em <strong>Jogar</strong>. A primeira abertura demora de 5 a 10 minutos.</li></ol></section>
+
+<section id="atualizar"><h2>Atualizando</h2><ol>
+<li>Feche o jogo.</li>
+<li>Baixe o .mrpack novo e o <strong>Atualizar Era das Escamas.bat</strong> e deixe os dois na mesma pasta.</li>
+<li>Dê dois cliques no .bat. Se o Windows avisar, clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>.</li>
+<li>Espere aparecer <strong>Pronto!</strong> e aperte uma tecla.</li></ol>
+<p>O atualizador <strong>mantém</strong>: mundos, prints, opções de vídeo, o shader escolhido e as opções dele, servidores salvos e o mapa do JourneyMap. Ele <strong>volta ao padrão do pack</strong>: as teclas e as configs dos mods, para todo mundo jogar igual. O que saiu do pack vai para a pasta <code>.modpack-lixeira</code> da instância.</p>
+<p class="aviso">Não importe o .mrpack de novo para atualizar: isso cria uma instância nova, sem os seus mundos.</p></section>
+
+<section><h2>Jogando juntos</h2><ul>
+<li>Todos precisam estar na <strong>mesma versão</strong>.</li>
+<li>Liguem o <a href="https://www.radmin-vpn.com/br/">Radmin VPN</a> na mesma rede.</li>
+<li>Quem hospeda abre o mundo, aperta ESC e clica em <em>Abrir para LAN</em>. Os outros entram por Multijogador (o mundo aparece na lista, ou usem o IP do Radmin de quem hospeda + a porta que aparece no chat).</li></ul></section>
+
+<section><h2>Teclas principais</h2><table>
+<tr><th>Tecla</th><th>O que faz</th></tr>
+<tr><td>U</td><td>Missões (comece por aqui!)</td></tr><tr><td>K</td><td>Habilidades</td></tr>
+<tr><td>B</td><td>Mochila</td></tr><tr><td>G / H</td><td>Acessórios (Curios / Accessories)</td></tr>
+<tr><td>V / Z</td><td>Lançar magia / roda de magias</td></tr><tr><td>R</td><td>Rolamento (esquiva)</td></tr>
+<tr><td>C</td><td>Zoom</td></tr><tr><td>M · Alt+1/2/3</td><td>Habilidades da arma e da armadura do Cataclysm</td></tr>
+<tr><td>Alt esquerdo</td><td>Segurar para minerar o veio inteiro</td></tr>
+<tr><td>N · Ctrl+N</td><td>Lista de waypoints (teleporte) · criar waypoint</td></tr>
+<tr><td>F4 · O</td><td>Liga/desliga os shaders · escolher shader</td></tr></table>
+<p>No dragão: X = habilidade especial, botão esquerdo = sopro, Ctrl = correr, Shift = descer, I = inventário. Dinossauro voador: Espaço sobe, Alt desce.</p></section>
+
+<section><h2>Se algo der errado</h2><ul>
+<li><strong>Lento ou travando:</strong> aperte O e troque para um shader leve, ou F4 para desligar; depois diminua a distância de renderização.</li>
+<li><strong>Fecha ao abrir:</strong> confira a memória (passo 4).</li>
+<li><strong>Textos em inglês:</strong> Opções → Idioma → Português (Brasil).</li>
+<li><strong>O atualizador não achou o perfil:</strong> instale pela primeira vez (importar o .mrpack) e use o atualizador nas próximas.</li>
+<li><strong>Outro erro:</strong> mande o <code>latest.log</code> (instância → Abrir pasta → <code>logs</code>) para quem te passou o modpack.</li></ul></section>
+</main>""" + FIM
+
+for nome, txt in (("index.html", index), ("como-instalar.html", guia)):
+    open(os.path.join(AQUI, nome), "w", encoding="utf-8", newline="\n").write(txt)
+print("ok:", len(VERSOES), "versões,", n_mods, "mods,", len(mods), "na lista")
