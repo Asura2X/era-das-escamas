@@ -11,6 +11,11 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.0.6", "06/12/2026", 169, True, True, "Missões mais perto e blocos de mods antigos viram pedra.", [
+   "Missões reorganizadas em árvores compactas: cada missão fica perto da anterior, sem linhas compridas.",
+   "Blocos naturais de mods que saíram (minérios do Silent Gear, fósseis e âmbar do Jurassic) viram pedra nas partes do mapa ainda não visitadas.",
+   "Ore Renewal também espalha os blocos de fóssil, permafrost e rocha vulcânica do Fossils & Archeology nas áreas já exploradas.",
+   "Menu próprio do Fossils & Archeology desligado; a tela inicial é a padrão do Minecraft."]),
  ("1.0.5", "05/12/2026", 169, True, True, "Tinkers de volta, recompensas novas e teleporte pelo mapa.", [
    "Tinkers' Construct (port) no lugar do Silent Gear, sem limite de melhorias; o capítulo A Forja foi refeito.",
    "Recompensas das missões refeitas: prêmio ligado ao tema de cada missão e sacolas que melhoram com a fase do jogo (Sacola, Bolsa, Baú, Arca e Relicário); chefes e marcos dão relíquias e tesouros lendários.",
