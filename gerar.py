@@ -90,7 +90,7 @@ def topo(titulo, ativo):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Era das Escamas: modpack de Minecraft 1.21.1 com dragões, dinossauros, magia e missões.">
 <link rel="stylesheet" href="estilo.css"></head><body>
-<header class="barra"><a class="marca" href="index.html">🐉 Era das Escamas</a><nav>{nav}</nav></header>
+<header class="barra"><a class="marca" href="index.html">Era das Escamas</a><nav>{nav}</nav></header>
 """
 
 FIM = '<footer><p>Era das Escamas · modpack de Minecraft 1.21.1 · NeoForge · feito para jogar com os amigos.</p><p>Os mods pertencem aos seus autores; os links levam às páginas oficiais.</p></footer></body></html>\n'
@@ -98,8 +98,8 @@ FIM = '<footer><p>Era das Escamas · modpack de Minecraft 1.21.1 · NeoForge · 
 def botao_download(extra=""):
     v = ATUAL[0]
     return f"""<div class="baixar{extra}">
-  <a class="btn" href="{baixar(v)}">⬇ Baixar a versão {v} (.mrpack)</a>
-  <a class="btn sec" href="{atualizador(v)}">⬇ Atualizador (para quem já tem)</a>
+  <a class="btn" href="{baixar(v)}">Baixar a versão {v}</a>
+  <a class="btn sec" href="{atualizador(v)}">Atualizador (para quem já tem)</a>
   <p class="nota">Minecraft 1.21.1 · NeoForge · {n_mods} mods · instale pelo Modrinth App. <a href="como-instalar.html">Como instalar</a></p>
 </div>"""
 
@@ -112,10 +112,10 @@ lista = "".join(f'<li><a href="{u}">{E(n)}</a></li>' if u else f"<li>{E(n)}</li>
 versoes = ""
 for i, (v, data, n, mr, atu, resumo, mud) in enumerate(VERSOES):
     links = []
-    if mr: links.append(f'<a class="btn{"" if i == 0 else " sec"}" href="{baixar(v)}">⬇ .mrpack {v}</a>')
-    if atu: links.append(f'<a class="btn sec" href="{atualizador(v)}">⬇ Atualizador</a>')
+    if mr: links.append(f'<a class="btn{"" if i == 0 else " sec"}" href="{baixar(v)}">Baixar {v}</a>')
+    if atu: links.append(f'<a class="btn sec" href="{atualizador(v)}">Atualizador</a>')
     if not links: links.append('<span class="nota">Sem download (só saiu pelo CurseForge).</span>')
-    selo = ' <span class="selo">atual</span>' if i == 0 else ""
+    selo = ' <span class="selo">— atual</span>' if i == 0 else ""
     versoes += f"""<article class="versao" id="v{v}"><h3>Versão {v}{selo}</h3><p class="data">{data} · {n} mods</p>
 <p><strong>{E(resumo)}</strong></p><ul>{''.join(f'<li>{E(m)}</li>' for m in mud)}</ul><div class="links">{''.join(links)}</div></article>"""
 
@@ -132,10 +132,10 @@ index = topo("Era das Escamas — modpack de Minecraft", "Início") + f"""<main>
 </section>
 
 <section id="tematica"><h2>A temática</h2>
-<div class="grade tres">
-  <article class="card"><h3>🐉 Escamas</h3><p>Dragões para domar e montar, dinossauros revividos e criaturas novas em todos os biomas.</p></article>
-  <article class="card"><h3>🗺️ Exploração</h3><p>Biomas novos, masmorras gigantes, cidades antigas e um mapa que todos compartilham.</p></article>
-  <article class="card"><h3>⚔️ Lendas</h3><p>Chefes, relíquias e magia: cada guardião derrotado é uma página a mais no diário.</p></article>
+<div class="grade">
+  <article class="card"><h3>Escamas</h3><p>Dragões para domar e montar, dinossauros revividos e criaturas novas em todos os biomas.</p></article>
+  <article class="card"><h3>Exploração</h3><p>Biomas novos, masmorras gigantes, cidades antigas e um mapa que todos compartilham.</p></article>
+  <article class="card"><h3>Lendas</h3><p>Chefes, relíquias e magia: cada guardião derrotado é uma página a mais no diário.</p></article>
 </div></section>
 
 <section id="mods"><h2>Os mods</h2>
@@ -146,7 +146,7 @@ index = topo("Era das Escamas — modpack de Minecraft", "Início") + f"""<main>
 
 <section class="heroi fim"><h2>Pronto para a aventura?</h2>
   {botao_download()}
-  <p><a class="seta" href="#versoes">Ver todas as versões e o que mudou em cada uma ↓</a></p>
+  <p><a class="seta" href="#versoes">Todas as versões e o que mudou em cada uma</a></p>
 </section>
 
 <section id="versoes"><h2>Versões</h2>
