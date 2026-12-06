@@ -180,7 +180,7 @@ guia = topo("Como instalar — Era das Escamas", "Como instalar") + f"""<main cl
 
 <section id="atualizar"><h2>Atualizando</h2><ol>
 <li>Feche o jogo.</li>
-<li>Baixe o .mrpack novo e o <strong>Atualizar Era das Escamas.bat</strong> e deixe os dois na mesma pasta.</li>
+<li>Baixe o <strong>Atualizar Era das Escamas.bat</strong>. Ele mesmo baixa a versão mais nova do .mrpack (precisa de internet).</li>
 <li>Dê dois cliques no .bat. Se o Windows avisar, clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>.</li>
 <li>Espere aparecer <strong>Pronto!</strong> e aperte uma tecla.</li></ol>
 <p>O atualizador <strong>mantém</strong>: mundos, prints, opções de vídeo, o shader escolhido e as opções dele, servidores salvos e o mapa do JourneyMap. Ele <strong>volta ao padrão do pack</strong>: as teclas e as configs dos mods, para todo mundo jogar igual. O que saiu do pack vai para a pasta <code>.modpack-lixeira</code> da instância.</p>
