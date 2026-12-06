@@ -81,6 +81,8 @@ mods += [("FTB Quests", "https://www.feed-the-beast.com/mods"), ("FTB Teams", "h
 mods.sort(key=lambda m: m[0].lower())
 n_mods = sum(1 for e in PACK["entries"] if e["kind"] == "mod") + 6   # + os jars que vão dentro do pack (FTB x4, F&A, habilidades)
 ATUAL = VERSOES[0]
+import hashlib
+CSS_V = hashlib.md5(open(os.path.join(AQUI, "estilo.css"), "rb").read()).hexdigest()[:8]   # muda o link quando o CSS muda: navegador não usa o antigo do cache
 assert ATUAL[0] == PACK["version"], f"pack.json está na {PACK['version']}, o site na {ATUAL[0]}"
 
 def topo(titulo, ativo):
@@ -89,7 +91,7 @@ def topo(titulo, ativo):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Era das Escamas: modpack de Minecraft 1.21.1 com dragões, dinossauros, magia e missões.">
-<link rel="stylesheet" href="estilo.css"></head><body>
+<link rel="stylesheet" href="estilo.css?v={CSS_V}"></head><body>
 <header class="barra"><a class="marca" href="index.html">Era das Escamas</a><nav>{nav}</nav></header>
 """
 
