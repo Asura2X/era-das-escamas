@@ -11,7 +11,8 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
- ("1.1.3", "07/12/2026", 173, True, True, "Sorte e Remendo do Tinkers funcionando, teclas dos amigos mantidas de verdade e Kawaii Dishes.", [
+ ("1.1.3", "07/12/2026", 173, True, True, "Sorte e Remendo do Tinkers funcionando, teclas dos amigos mantidas de verdade, Kawaii Dishes e fazendas mais rápidas.", [
+   "Easy Mob Farm: cada aprimoramento de velocidade vale 5x mais. Fazenda no nível máximo com 4 aprimoramentos: de 2 minutos para cerca de 41 segundos por ciclo (golem: 3 ferros a cada ~41 s). Sem aprimoramento nada muda. Quem hospeda o mundo precisa estar atualizado.",
    "Novo mod: Kawaii Dishes (café, sorvetes, milkshakes, doces, máquina de café, liquidificador, aldeão barista e roupas/orelhas com efeitos).",
    "Tinkers: a Sorte agora aceita a pilha num espaço só, de blocos de lápis (5 por nível) ou de lápis solto (45 por nível); antes pedia 5 espaços e não dava para aplicar.",
    "Tinkers: o Remendo agora usa 2 espaços (bloco de diamante + 4 garrafas de experiência juntas).",
