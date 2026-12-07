@@ -11,6 +11,8 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.1.1", "07/12/2026", 171, True, True, "Dragão fica parado ao desmontar.", [
+   "Corrigido: o dragão domado volta a ficar parado logo depois que o jogador desce, qualquer que seja a postura de antes. Quem hospeda o mundo precisa estar nesta versão."]),
  ("1.1.0", "07/12/2026", 171, True, True, "Busca do EMI consertada, dragões que respeitam os amigos e trocas sem trava.", [
    "Reliable EMI no lugar do EMI++: a busca de itens não volta mais a mostrar tudo sozinha, e os grupos de itens parecidos continuam (agora em português).",
    "Dragões domados não ferem mais outros jogadores nem os bichos com dono (cachorros, gatos, dragões dos amigos), nem quando alguém ataca o dono.",
