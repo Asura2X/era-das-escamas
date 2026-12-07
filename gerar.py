@@ -11,6 +11,8 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.0.7", "06/12/2026", 169, True, True, "Correção das habilidades que não apareciam.", [
+   "Corrigidas 8 habilidades que não apareciam na árvore (tecla K): Sorte do Minerador (como Fortuna), Saqueador (como Saque), Caçador de Chefes, Arqueiro, Domador de Dragões, Cavaleiro, Laço com o Dragão e Agricultor Místico."]),
  ("1.0.6", "06/12/2026", 169, True, True, "Missões mais perto e blocos de mods antigos viram pedra.", [
    "Missões reorganizadas em árvores compactas: cada missão fica perto da anterior, sem linhas compridas.",
    "Blocos naturais de mods que saíram (minérios do Silent Gear, fósseis e âmbar do Jurassic) viram pedra nas partes do mapa ainda não visitadas.",
