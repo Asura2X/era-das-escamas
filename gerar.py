@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.1.3", "07/12/2026", 172, True, True, "Sorte e Remendo do Tinkers funcionando e teclas dos amigos mantidas de verdade.", [
+   "Tinkers: a Sorte agora aceita a pilha num espaço só, de blocos de lápis (5 por nível) ou de lápis solto (45 por nível); antes pedia 5 espaços e não dava para aplicar.",
+   "Tinkers: o Remendo agora usa 2 espaços (bloco de diamante + 4 garrafas de experiência juntas).",
+   "Atualizador: com Enter as teclas ficam mesmo; antes o Default Options trocava as que estavam no padrão do mod a cada abertura. Quem já perdeu teclas precisa refazer uma vez."]),
  ("1.1.2", "07/12/2026", 172, True, True, "Diamante e Esmeralda do Tinkers somando de verdade, lápis volta a dar Sorte e creepers sem quebrar blocos.", [
    "Tinkers: cada Diamante a mais soma durabilidade (+500), dano, velocidade de mineração e armadura, sem limite; antes só gastava o material.",
    "Tinkers: cada Esmeralda a mais também soma (durabilidade, conserto, resistência e dano), sem limite.",
