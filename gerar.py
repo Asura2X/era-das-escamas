@@ -11,6 +11,11 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.1.2", "07/12/2026", 172, True, True, "Diamante e Esmeralda do Tinkers somando de verdade, lápis volta a dar Sorte e creepers sem quebrar blocos.", [
+   "Tinkers: cada Diamante a mais soma durabilidade (+500), dano, velocidade de mineração e armadura, sem limite; antes só gastava o material.",
+   "Tinkers: cada Esmeralda a mais também soma (durabilidade, conserto, resistência e dano), sem limite.",
+   "Tinkers: lápis-lazúli volta a dar Sorte (5 blocos por nível, até o 5). O Matador de Illagers passou a usar blocos de esmeralda (5 por nível).",
+   "Creepers não quebram mais blocos (a explosão ainda fere); os outros mobs continuam como antes."]),
  ("1.1.1", "07/12/2026", 171, True, True, "Dragão fica parado ao desmontar.", [
    "Corrigido: o dragão domado volta a ficar parado logo depois que o jogador desce, qualquer que seja a postura de antes. Quem hospeda o mundo precisa estar nesta versão."]),
  ("1.1.0", "07/12/2026", 171, True, True, "Busca do EMI consertada, dragões que respeitam os amigos e trocas sem trava.", [
