@@ -11,6 +11,12 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.1.0", "07/12/2026", 171, True, True, "Busca do EMI consertada, dragões que respeitam os amigos e trocas sem trava.", [
+   "Reliable EMI no lugar do EMI++: a busca de itens não volta mais a mostrar tudo sozinha, e os grupos de itens parecidos continuam (agora em português).",
+   "Dragões domados não ferem mais outros jogadores nem os bichos com dono (cachorros, gatos, dragões dos amigos), nem quando alguém ataca o dono.",
+   "Organizar o inventário, baús e mochilas segue a ordem do inventário criativo, como o antigo Inventory Profiles Next.",
+   "Infinite Trading: as trocas dos aldeões e do mercador não trancam mais.",
+   "Atualizador pergunta sobre as teclas: Enter mantém as suas (só as teclas novas vêm do pack), S volta todas as do pack."]),
  ("1.0.7", "06/12/2026", 169, True, True, "Correção das habilidades que não apareciam.", [
    "Corrigidas 8 habilidades que não apareciam na árvore (tecla K): Sorte do Minerador (como Fortuna), Saqueador (como Saque), Caçador de Chefes, Arqueiro, Domador de Dragões, Cavaleiro, Laço com o Dragão e Agricultor Místico."]),
  ("1.0.6", "06/12/2026", 169, True, True, "Missões mais perto e blocos de mods antigos viram pedra.", [
@@ -185,7 +191,7 @@ guia = topo("Como instalar — Era das Escamas", "Como instalar") + f"""<main cl
 <li>Baixe o <strong>Atualizar Era das Escamas.bat</strong>. Ele mesmo baixa a versão mais nova do .mrpack (precisa de internet).</li>
 <li>Dê dois cliques no .bat. Se o Windows avisar, clique em <em>Mais informações</em> → <em>Executar assim mesmo</em>.</li>
 <li>Espere aparecer <strong>Pronto!</strong> e aperte uma tecla.</li></ol>
-<p>O atualizador <strong>mantém</strong>: mundos, prints, opções de vídeo, o shader escolhido e as opções dele, servidores salvos e o mapa do JourneyMap. Ele <strong>volta ao padrão do pack</strong>: as teclas e as configs dos mods, para todo mundo jogar igual. O que saiu do pack vai para a pasta <code>.modpack-lixeira</code> da instância.</p>
+<p>O atualizador <strong>mantém</strong>: mundos, prints, opções de vídeo, o shader escolhido e as opções dele, servidores salvos e o mapa do JourneyMap. As <strong>teclas</strong>: ele pergunta; aperte Enter para manter as suas (só as teclas novas vêm com o padrão do pack) ou S para voltar todas as do pack. Ele <strong>volta ao padrão do pack</strong> as configs dos mods, para todo mundo jogar igual. O que saiu do pack vai para a pasta <code>.modpack-lixeira</code> da instância.</p>
 <p class="aviso">Não importe o .mrpack de novo para atualizar: isso cria uma instância nova, sem os seus mundos.</p></section>
 
 <section><h2>Jogando juntos</h2><ul>
