@@ -15,6 +15,10 @@ VERSOES = [
    "Reliable EMI no lugar do EMI++: a busca de itens não volta mais a mostrar tudo sozinha, e os grupos de itens parecidos continuam (agora em português).",
    "Dragões domados não ferem mais outros jogadores nem os bichos com dono (cachorros, gatos, dragões dos amigos), nem quando alguém ataca o dono.",
    "Organizar o inventário, baús e mochilas segue a ordem do inventário criativo, como o antigo Inventory Profiles Next.",
+   "Tinkers: os aprimoramentos que sumiam (Sorte, Autofundição, Ardente, Congelante, Repulsão, Acolchoado, Visão de longe e de perto) voltaram.",
+   "Tinkers: Diamante, Esmeralda e Pressa (redstone) sobem sem limite; só o primeiro nível gasta espaço. Os outros aprimoramentos com níveis seguem com o limite normal.",
+   "Tinkers: Sorte vai até o nível 5 (5 blocos de lápis por nível), e dá para subir a característica de um material com 4 itens dele (até o nível 3).",
+   "Tinkers: novo aprimoramento Remendo (bloco de diamante + 4 garrafas de experiência), que conserta a ferramenta com experiência.",
    "Infinite Trading: as trocas dos aldeões e do mercador não trancam mais.",
    "Atualizador pergunta sobre as teclas: Enter mantém as suas (só as teclas novas vêm do pack), S volta todas as do pack."]),
  ("1.0.7", "06/12/2026", 169, True, True, "Correção das habilidades que não apareciam.", [
