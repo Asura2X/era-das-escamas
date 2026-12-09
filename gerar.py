@@ -1,7 +1,7 @@
 """Gera o site do Era das Escamas (GitHub Pages) a partir do pack.json.
 Uso: python gerar.py   (grava index.html e como-instalar.html nesta pasta)
 Nova versão: acrescente no topo de VERSOES e suba o .mrpack numa release 'v<versão>' no GitHub."""
-import html, json, os
+import glob, html, json, os
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PACK = json.load(open(os.path.join(AQUI, "..", "packs", "era-das-escamas", "pack.json"), encoding="utf-8"))
@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.2", "09/12/2026", 179, True, True, "Cavalos do SWEM e limpeza automática dos itens do chão.", [
+   "Novo: Star Worm Equestrian (SWEM): cavalos novos com 18 pelagens, andaduras (passo, trote, galope), níveis, arreios, cercas, cocheiras e decoração de estábulo. Teclas só valem montado no cavalo dele: clique esquerdo / X / Caps Lock = mordida / coice / pisada, Ctrl acelera, R freia, voo com Espaço / Alt / vírgula. Textos que faltavam traduzidos.",
+   "Novo: Pala's Item Clear: a cada 20 minutos os itens soltos no chão somem, com aviso no chat aos 60, 30 e 5 segundos. Itens limpos ficam 2 minutos em /palasitemclear bin.",
+   "Quem hospeda o mundo precisa estar nesta versão."]),
  ("1.2.1", "09/12/2026", 177, True, True, "Shader padrão no Médio e Fantasy Armor feito com diamante.", [
    "Shader padrão: Complementary Reimagined no perfil Médio (quem já mexeu nas opções do shader escolhe Médio no menu). Saiu o Complementary Unbound.",
    "Fantasy Armor: as armaduras agora são feitas na Mesa de Ferraria com a peça de diamante, em vez da de netherite.",
@@ -120,7 +124,7 @@ mods = sorted(((e["name"], e["url"]) for e in PACK["entries"] if e["kind"] == "m
 mods += [("FTB Quests", "https://www.feed-the-beast.com/mods"), ("FTB Teams", "https://www.feed-the-beast.com/mods"),
          ("Fossils & Archeology (port 1.21.1)", None)]
 mods.sort(key=lambda m: m[0].lower())
-n_mods = sum(1 for e in PACK["entries"] if e["kind"] == "mod") + 6   # + os jars que vão dentro do pack (FTB x4, F&A, habilidades)
+n_mods = sum(1 for e in PACK["entries"] if e["kind"] == "mod") + len(glob.glob(os.path.join(AQUI, "..", "packs", "era-das-escamas", "overrides", "mods", "*.jar")))   # + os jars que vão dentro do pack (FTB, F&A, SWEM, habilidades)
 ATUAL = VERSOES[0]
 import hashlib
 CSS_V = hashlib.md5(open(os.path.join(AQUI, "estilo.css"), "rb").read()).hexdigest()[:8]   # muda o link quando o CSS muda: navegador não usa o antigo do cache
