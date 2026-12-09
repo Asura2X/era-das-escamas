@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.1", "09/12/2026", 177, True, True, "Shader padrão no Médio e Fantasy Armor feito com diamante.", [
+   "Shader padrão: Complementary Reimagined no perfil Médio (quem já mexeu nas opções do shader escolhe Médio no menu). Saiu o Complementary Unbound.",
+   "Fantasy Armor: as armaduras agora são feitas na Mesa de Ferraria com a peça de diamante, em vez da de netherite.",
+   "Correções da 1.2.0: saiu o Reliquified L_Ender's Cataclysm, e o Ecological Replenishment Station não fecha mais o jogo junto com o Alex's Mobs."]),
  ("1.2.0", "08/12/2026", 177, True, True, "12 mods novos, 8 mods a menos, teclas novas e tudo em português.", [
    "Novos: Cosmetic Armor (armadura cosmética por cima da de verdade, ou esconder a armadura), Sodium Extra + Reese's Sodium Options (mais opções de vídeo, inclusive neblina), Ecological Replenishment Station (criaturas novas para montar), Fantasy Armor, Simply Swords, YUNG's Bridges, Vanilla Backport, Formations Nether, Connected Glass, Plushie Buddies, Enchanted Vertical Slabs e Trash Cans.",
    "Saíram: Comforts, Building Blueprint, Ecologics, Enhanced Celestials 2, Macaw's Bridges, spark, Cool Rain Reforged e Tread Lightly. Itens e blocos desses mods somem do mundo.",
