@@ -1,0 +1,65 @@
+# Atualiza o servidor da BlazeHosting sempre que uma release nova do Era das Escamas é publicada.
+# Também dá pra rodar à mão: aba Actions → "Atualizar servidor" → Run workflow (opcionalmente com a tag, ex.: v1.2.1).
+#
+# Precisa, nas configurações do repositório (Settings → Secrets and variables → Actions):
+#   - Secret   BLAZE_API_KEY : chave criada em painel.blazebr.com → Perfil → Credenciais de API
+#   - Variable BLAZE_SERVER  : identifier do servidor (o código na URL do painel, ex.: 0cbf6eb7)
+name: Atualizar servidor
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Tag da release (ex.: v1.2.1). Vazio = a mais recente."
+        required: false
+      aviso:
+        description: "Segundos de aviso no chat antes de reiniciar"
+        required: false
+        default: "60"
+
+# nunca duas atualizações ao mesmo tempo
+concurrency:
+  group: servidor-era-das-escamas
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # só é usado quando a versão do NeoForge muda (o script roda o instalador oficial)
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Achar o .mrpack da release
+        id: pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.versao }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          fi
+          URL=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[] | select(.name | endswith(".mrpack")) | .browser_download_url' | head -n 1)
+          if [ -z "$URL" ]; then echo "A release $TAG não tem .mrpack"; exit 1; fi
+          echo "Release $TAG: $URL"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Sincronizar o servidor
+        env:
+          BLAZE_API_KEY: ${{ secrets.BLAZE_API_KEY }}
+          BLAZE_SERVER: ${{ vars.BLAZE_SERVER }}
+        run: node servidor/sincronizar-servidor.mjs "${{ steps.pack.outputs.url }}" --aviso=${{ inputs.aviso || '60' }}
