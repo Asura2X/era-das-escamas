@@ -11,8 +11,8 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
- ("1.2.0", "08/12/2026", 178, True, True, "13 mods novos, 8 mods a menos, teclas novas e tudo em português.", [
-   "Novos: Cosmetic Armor (armadura cosmética por cima da de verdade, ou esconder a armadura), Sodium Extra + Reese's Sodium Options (mais opções de vídeo, inclusive neblina), Ecological Replenishment Station (criaturas novas para montar), Fantasy Armor, Simply Swords, Reliquified L_Ender's Cataclysm, YUNG's Bridges, Vanilla Backport, Formations Nether, Connected Glass, Plushie Buddies, Enchanted Vertical Slabs e Trash Cans.",
+ ("1.2.0", "08/12/2026", 177, True, True, "12 mods novos, 8 mods a menos, teclas novas e tudo em português.", [
+   "Novos: Cosmetic Armor (armadura cosmética por cima da de verdade, ou esconder a armadura), Sodium Extra + Reese's Sodium Options (mais opções de vídeo, inclusive neblina), Ecological Replenishment Station (criaturas novas para montar), Fantasy Armor, Simply Swords, YUNG's Bridges, Vanilla Backport, Formations Nether, Connected Glass, Plushie Buddies, Enchanted Vertical Slabs e Trash Cans.",
    "Saíram: Comforts, Building Blueprint, Ecologics, Enhanced Celestials 2, Macaw's Bridges, spark, Cool Rain Reforged e Tread Lightly. Itens e blocos desses mods somem do mundo.",
    "Missões trocadas: A Primeira Noite (cama), Café de Viajante (espresso do Kawaii Dishes), Lajes em Pé (lajes verticais) e Vidraças sem Emendas (vidro do Connected Glass). O saco de dormir das sacolas virou cama.",
    "Teclas novas: montado nas criaturas do Ecological Replenishment Station, clique esquerdo / X / Caps Lock / R são as habilidades e Alt desce; Simply Swords usa Y (mão principal) e Shift+Y (mão secundária). A F7 ficou livre.",
