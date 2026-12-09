@@ -11,6 +11,13 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.0", "08/12/2026", 178, True, True, "13 mods novos, 8 mods a menos, teclas novas e tudo em português.", [
+   "Novos: Cosmetic Armor (armadura cosmética por cima da de verdade, ou esconder a armadura), Sodium Extra + Reese's Sodium Options (mais opções de vídeo, inclusive neblina), Ecological Replenishment Station (criaturas novas para montar), Fantasy Armor, Simply Swords, Reliquified L_Ender's Cataclysm, YUNG's Bridges, Vanilla Backport, Formations Nether, Connected Glass, Plushie Buddies, Enchanted Vertical Slabs e Trash Cans.",
+   "Saíram: Comforts, Building Blueprint, Ecologics, Enhanced Celestials 2, Macaw's Bridges, spark, Cool Rain Reforged e Tread Lightly. Itens e blocos desses mods somem do mundo.",
+   "Missões trocadas: A Primeira Noite (cama), Café de Viajante (espresso do Kawaii Dishes), Lajes em Pé (lajes verticais) e Vidraças sem Emendas (vidro do Connected Glass). O saco de dormir das sacolas virou cama.",
+   "Teclas novas: montado nas criaturas do Ecological Replenishment Station, clique esquerdo / X / Caps Lock / R são as habilidades e Alt desce; Simply Swords usa Y (mão principal) e Shift+Y (mão secundária). A F7 ficou livre.",
+   "Traduções em português dos mods novos (cerca de 3.500 textos).",
+   "Pontes, estruturas do Nether e novidades do Vanilla Backport só aparecem em áreas ainda não exploradas. Quem hospeda o mundo precisa estar nesta versão."]),
  ("1.1.3", "07/12/2026", 173, True, True, "Sorte e Remendo do Tinkers funcionando, teclas dos amigos mantidas de verdade, Kawaii Dishes e fazendas mais rápidas.", [
    "Easy Mob Farm: cada aprimoramento de velocidade vale 5x mais. Fazenda no nível máximo com 4 aprimoramentos: de 2 minutos para cerca de 41 segundos por ciclo (golem: 3 ferros a cada ~41 s). Sem aprimoramento nada muda. Quem hospeda o mundo precisa estar atualizado.",
    "Novo mod: Kawaii Dishes (café, sorvetes, milkshakes, doces, máquina de café, liquidificador, aldeão barista e roupas/orelhas com efeitos).",
