@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.4", "10/12/2026", 179, True, True, "Correções do Tinkers: machados, textura e Afiação até 10.", [
+   "Tinkers: o machado com pá (Mattock) agora quebra rápido tudo que um machado quebra (antes só troncos); o Machado Largo quebra na velocidade normal e voltou a ter os 50 espaços de aprimoramento.",
+   "Tinkers: aprimoramentos sem desenho para a ferramenta (ex.: Pressa e Sorte no machado com pá) não deixam mais a ferramenta roxa e preta.",
+   "Tinkers: Afiação vai até o nível 10, com o mesmo +0,75 de dano por nível (+7,5 no máximo); o 1º nível gasta 1 espaço, os outros não."]),
  ("1.2.3", "10/12/2026", 179, True, True, "Correções: terminal do Tom's, Machado Largo, cobalto, Cristal da Lua e mobs sem roupa do Kawaii.", [
    "Terminal do Tom's Simple Storage organiza na ordem do inventário criativo (todas as ordenações, menos por quantidade).",
    "Tinkers: o Machado Largo quebra na velocidade normal (antes era 30% em tudo que não é tronco). Ferramentas de cobalto agora quebram o que exige netherita (ex.: mithril).",
