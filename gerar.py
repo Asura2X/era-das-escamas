@@ -11,6 +11,11 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.3", "10/12/2026", 179, True, True, "Correções: terminal do Tom's, Machado Largo, cobalto, Cristal da Lua e mobs sem roupa do Kawaii.", [
+   "Terminal do Tom's Simple Storage organiza na ordem do inventário criativo (todas as ordenações, menos por quantidade).",
+   "Tinkers: o Machado Largo quebra na velocidade normal (antes era 30% em tudo que não é tronco). Ferramentas de cobalto agora quebram o que exige netherita (ex.: mithril).",
+   "Fantasy Armor: Cristal da Lua = 1 fragmento de ametista + 1 pó de pedra luminosa.",
+   "Mobs não nascem mais vestidos com as roupas do Kawaii Dishes (vale para mundos novos; no servidor já foi ajustado)."]),
  ("1.2.2", "09/12/2026", 179, True, True, "Cavalos do SWEM e limpeza automática dos itens do chão.", [
    "Novo: Star Worm Equestrian (SWEM): cavalos novos com 18 pelagens, andaduras (passo, trote, galope), níveis, arreios, cercas, cocheiras e decoração de estábulo. Teclas só valem montado no cavalo dele: clique esquerdo / X / Caps Lock = mordida / coice / pisada, Ctrl acelera, R freia, voo com Espaço / Alt / vírgula. Textos que faltavam traduzidos.",
    "Novo: Pala's Item Clear: a cada 20 minutos os itens soltos no chão somem, com aviso no chat aos 60, 30 e 5 segundos. Itens limpos ficam 2 minutos em /palasitemclear bin.",
