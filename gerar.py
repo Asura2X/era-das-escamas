@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.5", "11/12/2026", 179, True, True, "Veinminer em vidro e cana, vidro do Minecraft conectando e receita da Sai.", [
+   "Veinminer: agora quebra de uma vez vidros e vidraças, cana-de-açúcar, cacto, alga, bambu e cipós. Plantações continuam só quando estão maduras.",
+   "Vidro comum, vidro escuro, vidros tingidos e vidraças do Minecraft agora conectam as bordas como os do Connected Glass.",
+   "Simply Swords: a Sai (ferro, ouro e diamante) ganhou receita nova (material em cima e dos lados, graveto no meio e embaixo), porque era igual à do cinzel do Rechiseled."]),
  ("1.2.4", "10/12/2026", 179, True, True, "Correções do Tinkers: machados, textura e Afiação até 10.", [
    "Tinkers: o machado com pá (Mattock) agora quebra rápido tudo que um machado quebra (antes só troncos); o Machado Largo quebra na velocidade normal e voltou a ter os 50 espaços de aprimoramento.",
    "Tinkers: aprimoramentos sem desenho para a ferramenta (ex.: Pressa e Sorte no machado com pá) não deixam mais a ferramenta roxa e preta.",
