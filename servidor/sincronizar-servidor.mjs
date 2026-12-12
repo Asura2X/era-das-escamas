@@ -178,9 +178,9 @@ if (wasRunning) {
   if (AVISO > 0) {
     log(`\nAvisando os jogadores (${AVISO}s)...`);
     const say = (t) => api("POST", "/command", { command: `say ${t}` }).catch(() => {});
-    await say(`O servidor vai reiniciar em ${AVISO} segundos para atualizar o Era das Escamas para a versão ${idx.versionId}. Atualize o seu jogo também!`);
+    await say(`O servidor vai ${has("--no-restart") ? "desligar" : "reiniciar"} em ${AVISO} segundos para atualizar o Era das Escamas para a versão ${idx.versionId}. Atualize o seu jogo também!`);
     await sleep(Math.max(0, AVISO - 10) * 1000);
-    await say("Reiniciando em 10 segundos...");
+    await say(`${has("--no-restart") ? "Desligando" : "Reiniciando"} em 10 segundos...`);
     await sleep(Math.min(AVISO, 10) * 1000);
   }
   log("Desligando o servidor...");
