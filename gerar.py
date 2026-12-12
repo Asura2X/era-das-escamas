@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.6", "12/12/2026", 179, True, True, "Veinminer no clique direito, crafts repetidos corrigidos e itens sem agrupar no EMI.", [
+   "Veinminer no clique direito: segurando a tecla do Veinminer, arar a terra, fazer caminho com a pá, descascar troncos, raspar cobre e tirar cera vão em cadeia.",
+   "Crafts que eram iguais entre mods foram ajustados (lençóis, rosetas, baias e bambolê do SWEM, flauta, prateleira, meias, barras de cobre, filé de peixe). Itens repetidos de mods diferentes viraram troca 1 por 1 na bancada (garrafa de leite, cookie de frutas, ladrilho de pedra, barras de ouro, piso de cozinha).",
+   "EMI: os itens não ficam mais agrupados, já que agora tem a barra de categorias em cima."]),
  ("1.2.5", "11/12/2026", 179, True, True, "Veinminer em vidro e cana, vidro do Minecraft conectando e receita da Sai.", [
    "Veinminer: agora quebra de uma vez vidros e vidraças, cana-de-açúcar, cacto, alga, bambu e cipós. Plantações continuam só quando estão maduras.",
    "Vidro comum, vidro escuro, vidros tingidos e vidraças do Minecraft agora conectam as bordas como os do Connected Glass.",
