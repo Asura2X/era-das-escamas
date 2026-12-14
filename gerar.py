@@ -11,6 +11,13 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.10", "14/12/2026", 185, True, True, "Dia mais longo, noite de 6 minutos, expositores de armas e fim do puxão para trás.", [
+   "Dia e noite: o dia agora dura cerca de 22 minutos e a noite cerca de 6 (mod Better Days). Dormir continua pulando a noite com um jogador só.",
+   "Fim do puxão para trás no servidor ao andar rápido (montarias, voo ou internet engasgando): entrou o mod I'm Fast.",
+   "Novos mods de exposição: Pedestal (item flutuando e girando) e Fetzi's Displays (suportes de katana, racks, redomas e suportes de parede), traduzidos para o português.",
+   "Crafts ajustados para não repetir: pedestal = 1 bloco em cima de 3 deitados; martelo e moldura do Fetzi com desenho novo.",
+   "Easy Mob Farm: aprimoramentos de velocidade mais fortes.",
+   "Servidor: 5 Artifacts presos num barril depois da atualização do Relics voltaram a aparecer."]),
  ("1.2.9", "14/12/2026", 181, True, True, "Beautify: vasos suspensos, corda e mais decoração.", [
    "Novo mod Beautify (versão NeoForge ReFoxed): vasos suspensos com flores em modelo próprio, corda para pendurar os vasos (dá para escalar), pilhas de livros, persianas, quadros, lustres e lâmpadas.",
    "Crafts do Beautify ajustados para não repetir os de outros mods: pilha de livros = 3 livros deitados lado a lado; corda = 3 linhas na diagonal."]),
