@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.8", "14/12/2026", 180, True, True, "Veinminer no clique direito funcionando e mais crafts repetidos corrigidos.", [
+   "Veinminer no clique direito agora funciona: segurando a tecla do Veinminer, arar a terra, fazer caminho com a pá, descascar troncos, raspar cobre e tirar cera vão em cadeia.",
+   "Handcrafted: os acabamentos de pilar agora são 2 colunas de 3 blocos com o meio vazio (dão 8), porque 3 blocos em pé é a laje vertical.",
+   "SWEM: a fita de campeão vermelha voltou a ter receita (pepita de ouro em cima do desenho original)."]),
  ("1.2.7", "13/12/2026", 180, True, True, "Mods atualizados: Sodium, Sophisticated, JourneyMap, Supplementaries e mais 29.", [
    "33 mods atualizados para as versões mais novas (Sodium, Sodium Extra, Sophisticated Backpacks/Storage, JourneyMap, Supplementaries, Moonlight, EMF/ETF, Mystical Agriculture, REMI, Easy Mob Farm, Critters and Companions e outros).",
    "Novidades vindas dos mods: Melhoria de Dormir na mochila (Sophisticated), Fichários de Cartas do Nether e do End (Easy Mob Farm), novos itens e criaturas do Ecological Replenishment, Oricalco e livros tingíveis no Supplementaries.",
