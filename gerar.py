@@ -11,6 +11,9 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.9", "14/12/2026", 181, True, True, "Beautify: vasos suspensos, corda e mais decoração.", [
+   "Novo mod Beautify (versão NeoForge ReFoxed): vasos suspensos com flores em modelo próprio, corda para pendurar os vasos (dá para escalar), pilhas de livros, persianas, quadros, lustres e lâmpadas.",
+   "Crafts do Beautify ajustados para não repetir os de outros mods: pilha de livros = 3 livros deitados lado a lado; corda = 3 linhas na diagonal."]),
  ("1.2.8", "14/12/2026", 180, True, True, "Veinminer no clique direito funcionando e mais crafts repetidos corrigidos.", [
    "Veinminer no clique direito agora funciona: segurando a tecla do Veinminer, arar a terra, fazer caminho com a pá, descascar troncos, raspar cobre e tirar cera vão em cadeia.",
    "Handcrafted: os acabamentos de pilar agora são 2 colunas de 3 blocos com o meio vazio (dão 8), porque 3 blocos em pé é a laje vertical.",
