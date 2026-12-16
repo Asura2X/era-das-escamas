@@ -11,6 +11,14 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.14", "16/12/2026", 185, True, True, "Veinminer de volta, sem dano de queda grátis e muita tradução.", [
+   "Veinminer: picaretas e machados voltam a minerar em veio no servidor (pedra, minérios, ardósia, troncos). Pedra luminosa, lanterna do mar, slime e mel agora vão até com a mão vazia.",
+   "Correção: todo mundo estava sem dano de queda por causa do Anel de Voo. Agora só quem está com o anel fica protegido.",
+   "O Anel de Voo não mostra mais as asinhas nas costas.",
+   "Correção: lanterna no cinto não deixa mais um quadrado preto no inventário.",
+   "Com o peitoral do Tinkers, cadeiras e máquinas do Fossils & Archeology voltam a funcionar com a mão vazia.",
+   "Easy Mob Farm 50% mais rápida.",
+   "Tradução do Rechiseled, do Tinkers e do Collective, e nomes de botões e abas encurtados para não ficarem sobrepostos."]),
  ("1.2.13", "16/12/2026", 185, True, True, "Mega Tocha: protege a base de monstros.", [
    "Novo mod: TorchMaster. A Mega Tocha impede que monstros hostis nasçam sozinhos num raio de 64 blocos (receita: 3 tochas, 2 diamantes, 2 troncos e 2 blocos de ouro).",
    "A Lâmpada do Medo faz o mesmo com animais passivos, como lulas e morcegos."]),
