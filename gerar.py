@@ -11,6 +11,9 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.12", "16/12/2026", 184, True, True, "Picarenxó até netherita e itens quebrados do Fetzi escondidos.", [
+   "O Picarenxó do Tinkers não fica mais preso no nível Ouro: o nível vem do material (de cobalto, vai até netherita). Os que você já tem mudam sozinhos.",
+   "Os itens roxo/preto do Fetzi's Displays (só enfeitavam a aba do criativo) saíram da lista de itens."]),
  ("1.2.11", "16/12/2026", 184, True, True, "Correção urgente: picaretas e machados voltaram a minerar.", [
    "Correção: desde a 1.2.10 as ferramentas do Tinkers (e picaretas e machados em geral) não quebravam pedra nem madeira direito. A causa era o mod Pedestal, que listava blocos inexistentes e fazia o jogo descartar a lista de blocos de picareta e machado.",
    "O mod Pedestal saiu do pack. Pedestais já colocados no mundo somem. O Fetzi's Displays continua para expor armas."]),
