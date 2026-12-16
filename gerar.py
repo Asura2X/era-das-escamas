@@ -11,6 +11,9 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.13", "16/12/2026", 185, True, True, "Mega Tocha: protege a base de monstros.", [
+   "Novo mod: TorchMaster. A Mega Tocha impede que monstros hostis nasçam sozinhos num raio de 64 blocos (receita: 3 tochas, 2 diamantes, 2 troncos e 2 blocos de ouro).",
+   "A Lâmpada do Medo faz o mesmo com animais passivos, como lulas e morcegos."]),
  ("1.2.12", "16/12/2026", 184, True, True, "Picarenxó até netherita e itens quebrados do Fetzi escondidos.", [
    "O Picarenxó do Tinkers não fica mais preso no nível Ouro: o nível vem do material (de cobalto, vai até netherita). Os que você já tem mudam sozinhos.",
    "Os itens roxo/preto do Fetzi's Displays (só enfeitavam a aba do criativo) saíram da lista de itens."]),
