@@ -11,6 +11,9 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.11", "16/12/2026", 184, True, True, "Correção urgente: picaretas e machados voltaram a minerar.", [
+   "Correção: desde a 1.2.10 as ferramentas do Tinkers (e picaretas e machados em geral) não quebravam pedra nem madeira direito. A causa era o mod Pedestal, que listava blocos inexistentes e fazia o jogo descartar a lista de blocos de picareta e machado.",
+   "O mod Pedestal saiu do pack. Pedestais já colocados no mundo somem. O Fetzi's Displays continua para expor armas."]),
  ("1.2.10", "14/12/2026", 185, True, True, "Dia mais longo, noite de 6 minutos, expositores de armas e fim do puxão para trás.", [
    "Dia e noite: o dia agora dura cerca de 22 minutos e a noite cerca de 6 (mod Better Days). Dormir continua pulando a noite com um jogador só.",
    "Fim do puxão para trás no servidor ao andar rápido (montarias, voo ou internet engasgando): entrou o mod I'm Fast.",
