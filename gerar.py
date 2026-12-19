@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.15", "19/12/2026", 185, True, True, "Progresso do ovo visível e craft próprio para a Areia Densa.", [
+   "Correção: a Dinopédia mostrava \"%s%\" no lugar da porcentagem do ovo e do embrião. Agora o número aparece.",
+   "Areia Densa e areia suspeita não têm mais o mesmo craft: a Areia Densa agora é 2 areias + 2 quartzos e rende 2.",
+   "Textos corrigidos no cofre e na gaiola do Supplementaries, no Iron's Spellbooks e no Cataclysm Spellbooks."]),
  ("1.2.14", "16/12/2026", 185, True, True, "Veinminer de volta, sem dano de queda grátis e muita tradução.", [
    "Veinminer: picaretas e machados voltam a minerar em veio no servidor (pedra, minérios, ardósia, troncos). Pedra luminosa, lanterna do mar, slime e mel agora vão até com a mão vazia.",
    "Correção: todo mundo estava sem dano de queda por causa do Anel de Voo. Agora só quem está com o anel fica protegido.",
