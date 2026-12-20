@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.18", "20/12/2026", 186, True, True, "Dinossauros comem carnes e peixes de outros mods; fim do conflito com o zoom.", [
+   "Carnes e peixes de outros mods agora alimentam os dinossauros do Fossils, na mão e no alimentador: bichos do Ecological Replenishment Station, Oasis, Cataclysm, Critters, Ocean's Delight e presunto do Farmer's Delight.",
+   "O atalho \"Ver Carregadores de Chunk\" não usa mais o C (que é o zoom). Quem já jogou a 1.2.17 precisa tirar essa tecla em Opções > Controles.",
+ ]),
  ("1.2.17", "20/12/2026", 186, True, True, "Carregadores de Chunk: mantenha fazendas e bases funcionando.", [
    "Novo mod Chunk Loaders: blocos que mantêm chunks carregados mesmo sem ninguém por perto. O Único segura 1 chunk e os níveis Básico, Avançado e Supremo cobrem áreas maiores. Clique no bloco para escolher os chunks no mapa.",
    "Crafts: Básico com ferro, obsidiana e pérola do ender; Avançado com o Básico, ouro e pó de blaze; Supremo com o Avançado, diamante, redstone e olho do ender.",
