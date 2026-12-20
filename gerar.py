@@ -11,6 +11,11 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.17", "20/12/2026", 186, True, True, "Carregadores de Chunk: mantenha fazendas e bases funcionando.", [
+   "Novo mod Chunk Loaders: blocos que mantêm chunks carregados mesmo sem ninguém por perto. O Único segura 1 chunk e os níveis Básico, Avançado e Supremo cobrem áreas maiores. Clique no bloco para escolher os chunks no mapa.",
+   "Crafts: Básico com ferro, obsidiana e pérola do ender; Avançado com o Básico, ouro e pó de blaze; Supremo com o Avançado, diamante, redstone e olho do ender.",
+   "Tudo traduzido para português.",
+ ]),
  ("1.2.16", "20/12/2026", 185, True, True, "Estação do Modern Foundry faz tudo o que a bigorna faz.", [
    "A Estação do Modern Foundry (Tinkers) agora tem 5 espaços para itens, como a bigorna. Todas as habilidades, modificadores e ferramentas grandes podem ser feitos nela, e as estações já colocadas também ganham.",
    "Importante: servidor e jogadores precisam estar na mesma versão para usar a estação.",
