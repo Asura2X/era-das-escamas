@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.16", "20/12/2026", 185, True, True, "Estação do Modern Foundry faz tudo o que a bigorna faz.", [
+   "A Estação do Modern Foundry (Tinkers) agora tem 5 espaços para itens, como a bigorna. Todas as habilidades, modificadores e ferramentas grandes podem ser feitos nela, e as estações já colocadas também ganham.",
+   "Importante: servidor e jogadores precisam estar na mesma versão para usar a estação.",
+   "Saíram da lista as receitas de bigorna que pediam metais que não existem no pack e apareciam sem os blocos de metal."]),
  ("1.2.15", "19/12/2026", 185, True, True, "Progresso do ovo visível e craft próprio para a Areia Densa.", [
    "Correção: a Dinopédia mostrava \"%s%\" no lugar da porcentagem do ovo e do embrião. Agora o número aparece.",
    "Areia Densa e areia suspeita não têm mais o mesmo craft: a Areia Densa agora é 2 areias + 2 quartzos e rende 2.",
