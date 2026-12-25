@@ -11,6 +11,12 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.3.1", "25/12/2026", 192, True, True, "25 missões novas para os chefes da 1.3.0.", [
+   "Novo capítulo no livro de missões (U): IX · Os Despertos, com 25 missões para os chefes do Legendary Monsters, do Bosses'Rise e do Aquamirae. Ele abre depois da missão do diamante.",
+   "As dicas dizem onde cada chefe fica e, quase sempre, como fazer o olho que aponta para ele.",
+   "Prêmios: XP, sacolas do capítulo, materiais dos chefes e tesouros lendários à escolha nas engrenagens douradas.",
+   "As missões antigas não mudaram.",
+ ]),
  ("1.3.0", "25/12/2026", 192, True, True, "Mais de 15 chefes novos, um bioma oceânico congelado e 26 atualizações.", [
    "Bosses'Rise: 5 chefes com arena própria (Ashlord, o Dragão Infernal; Skor, o Yeti; Sirok, o Verme da Areia; Helvar, o Cavaleiro do Submundo; e Nerakyss, o Kraken), cada um com armas ou armaduras próprias.",
    "Legendary Monsters: 12 chefes espalhados por Superfície, Nether e End, com armas, escudos e armaduras de habilidade própria.",
