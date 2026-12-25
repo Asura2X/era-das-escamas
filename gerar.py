@@ -11,6 +11,10 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.2.19", "25/12/2026", 186, True, True, "Neve e gelo derretem rápido quando o inverno acaba.", [
+   "Fora do inverno, a neve e o gelo a céu aberto derretem em cerca de 1 minuto perto dos jogadores. Biomas nevados o ano todo continuam com neve, e biomas frios, como a taiga, só descongelam a partir do meio da primavera.",
+   "Cuidado: camadas de neve e gelo comum usados em construções a céu aberto também derretem. Gelo compactado, gelo azul e bloco de neve não.",
+ ]),
  ("1.2.18", "20/12/2026", 186, True, True, "Dinossauros comem carnes e peixes de outros mods; fim do conflito com o zoom.", [
    "Carnes e peixes de outros mods agora alimentam os dinossauros do Fossils, na mão e no alimentador: bichos do Ecological Replenishment Station, Oasis, Cataclysm, Critters, Ocean's Delight e presunto do Farmer's Delight.",
    "O atalho \"Ver Carregadores de Chunk\" não usa mais o C (que é o zoom). Quem já jogou a 1.2.17 precisa tirar essa tecla em Opções > Controles.",
