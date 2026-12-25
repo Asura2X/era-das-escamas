@@ -11,6 +11,17 @@ def atualizador(v): return f"{REPO}/releases/download/v{v}/Atualizar-Era-das-Esc
 
 # versão, data, mods, tem .mrpack, tem atualizador, resumo, mudanças
 VERSOES = [
+ ("1.3.0", "25/12/2026", 192, True, True, "Mais de 15 chefes novos, um bioma oceânico congelado e 26 atualizações.", [
+   "Bosses'Rise: 5 chefes com arena própria (Ashlord, o Dragão Infernal; Skor, o Yeti; Sirok, o Verme da Areia; Helvar, o Cavaleiro do Submundo; e Nerakyss, o Kraken), cada um com armas ou armaduras próprias.",
+   "Legendary Monsters: 12 chefes espalhados por Superfície, Nether e End, com armas, escudos e armaduras de habilidade própria.",
+   "Aquamirae: o Labirinto de Gelo, um bioma de oceano congelado com navios piratas, criaturas do fundo do mar e a Capitã Cornelia.",
+   "Cataclysm's Rise: olhos que apontam para as estruturas dos chefes do Bosses'Rise. Simply Swords: Cataclysm: 75 armas feitas com os metais do Cataclysm.",
+   "Os chefes novos dão XP de chefe no menu de habilidades (K) e não podem ser capturados para fazendas de mobs.",
+   "Teclas: as habilidades de elmo, peitoral e botas do Legendary Monsters usam Alt+1, Alt+2 e Alt+3, as mesmas do Cataclysm. Alt+N abre o Cinzel. A esquiva continua no R.",
+   "26 mods atualizados, entre eles Iron's Spells, Sophisticated Storage, Supplementaries, Lootr, Environmental, Rechiseled (agora com cobre oxidado e encerado), Carry On e Fresh Animations.",
+   "Textos novos traduzidos para português.",
+   "Importante: servidor e jogadores precisam atualizar juntos. As estruturas novas só aparecem em áreas ainda não exploradas. Faça uma cópia do mundo antes.",
+ ]),
  ("1.2.19", "25/12/2026", 186, True, True, "Neve e gelo derretem rápido quando o inverno acaba.", [
    "Fora do inverno, a neve e o gelo a céu aberto derretem em cerca de 1 minuto perto dos jogadores. Biomas nevados o ano todo continuam com neve, e biomas frios, como a taiga, só descongelam a partir do meio da primavera.",
    "Cuidado: camadas de neve e gelo comum usados em construções a céu aberto também derretem. Gelo compactado, gelo azul e bloco de neve não.",
